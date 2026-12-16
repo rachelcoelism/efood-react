@@ -1,29 +1,23 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { EstiloGlobal } from './styles'
+import Header from './components/Header'
+import Footer from './components/Footer'
 import Home from './pages/Home'
 import Perfil from './pages/Perfil'
 
-const rotas = createBrowserRouter([
-  {
-    path: '/',
-    element: <Home />
-  },
-  {
-    path: '/restaurante/:id',
-    element: <Perfil />
-  },
-  {
-    path: '/perfil',
-    element: <Perfil />
-  }
-])
-
 function App() {
   return (
-    <>
+    <BrowserRouter>
       <EstiloGlobal />
-      <RouterProvider router={rotas} />
-    </>
+      <Header />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/restaurante/:id" element={<Perfil />} />
+        </Routes>
+      </main>
+      <Footer />
+    </BrowserRouter>
   )
 }
 

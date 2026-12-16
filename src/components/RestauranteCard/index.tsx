@@ -21,10 +21,10 @@ const RestauranteCard = ({ restaurante }: Props) => (
     <ImagemWrapper>
       <img src={restaurante.capa} alt={restaurante.titulo} />
       <TagsContainer>
-        {restaurante.destaque && (
+        {restaurante.destacado && (
           <Tag variant="highlight">Destaque da semana</Tag>
         )}
-        <Tag variant="primary">{restaurante.categoria}</Tag>
+        <Tag variant="primary">{restaurante.tipo}</Tag>
       </TagsContainer>
     </ImagemWrapper>
 

@@ -1,28 +1,57 @@
-import { restaurantes } from '../../data/restaurantes'
-import { Container } from '../../styles'
-import Header from '../../components/Header'
+import { useEffect, useState } from 'react'
+import { Restaurante } from '../../data/restaurantes'
+import Banner from '../../components/Banner'
 import RestauranteCard from '../../components/RestauranteCard'
-import Footer from '../../components/Footer'
-import { SecaoRestaurantes, GridRestaurantes, TituloSecaoHome } from './styles'
+import { Container } from '../../styles'
+import { SecaoRestaurantes, GridRestaurantes } from './styles'
 
-const Home = () => (
-  <>
-    <Header variant="home" />
+const Home = () => {
+  const [restaurantes, setRestaurantes] = useState<Restaurante[]>([])
+  const [estaCarregando, setEstaCarregando] = useState(true)
 
-    <SecaoRestaurantes>
-      <Container>
-        <TituloSecaoHome>Restaurantes em destaque</TituloSecaoHome>
-      </Container>
+  useEffect(() => {
+    fetch('https://api-ebac.vercel.app/api/efood/restaurantes')
+      .then((res) => res.json())
+      .then((dados: Restaurante[]) => {
+        setRestaurantes(dados)
+        setEstaCarregando(false)
+      })
+      .catch(() => {
+        setEstaCarregando(false)
+      })
+  }, [])
 
-      <GridRestaurantes>
-        {restaurantes.map((restaurante) => (
-          <RestauranteCard key={restaurante.id} restaurante={restaurante} />
-        ))}
-      </GridRestaurantes>
-    </SecaoRestaurantes>
+  const restauranteBanner =
+    restaurantes.find((item) => item.destacado) || restaurantes[0]
 
-    <Footer />
-  </>
-)
+  return (
+    <>
+      {restauranteBanner && (
+        <Banner
+          categoria={restauranteBanner.tipo}
+          titulo={restauranteBanner.titulo}
+          capa={restauranteBanner.capa}
+        />
+      )}
+      <SecaoRestaurantes>
+        <Container>
+          <h2>Restaurantes em destaque</h2>
+          {estaCarregando ? (
+            <p>Carregando restaurantes...</p>
+          ) : (
+            <GridRestaurantes>
+              {restaurantes.map((restaurante) => (
+                <RestauranteCard
+                  key={restaurante.id}
+                  restaurante={restaurante}
+                />
+              ))}
+            </GridRestaurantes>
+          )}
+        </Container>
+      </SecaoRestaurantes>
+    </>
+  )
+}
 
 export default Home

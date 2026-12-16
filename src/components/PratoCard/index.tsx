@@ -11,10 +11,10 @@ import {
 
 type Props = {
   prato: Prato
-  onAdicionar: (prato: Prato) => void
+  onComprar: (prato: Prato) => void
 }
 
-const PratoCard = ({ prato, onAdicionar }: Props) => {
+const PratoCard = ({ prato, onComprar }: Props) => {
   const precoFormatado = prato.preco.toLocaleString('pt-BR', {
     style: 'currency',
     currency: 'BRL'
@@ -23,7 +23,7 @@ const PratoCard = ({ prato, onAdicionar }: Props) => {
   return (
     <PratoBox>
       <div>
-        <PratoImagem src={prato.imagem} alt={prato.nome} />
+        <PratoImagem src={prato.foto} alt={prato.nome} />
       </div>
 
       <PratoCabecalho>
@@ -35,12 +35,12 @@ const PratoCard = ({ prato, onAdicionar }: Props) => {
 
       <Button
         type="button"
-        title={`Adicionar ${prato.nome} ao carrinho`}
-        onClick={() => onAdicionar(prato)}
+        title={`Comprar o produto ${prato.nome}`}
+        onClick={() => onComprar(prato)}
         variant="secondary"
         fullWidth
       >
-        Adicionar ao carrinho
+        Comprar o produto
       </Button>
     </PratoBox>
   )
