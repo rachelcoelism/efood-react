@@ -1,53 +1,70 @@
-import { useEffect, useState } from 'react'
-import { Restaurante } from '../../data/restaurantes'
-import Banner from '../../components/Banner'
+import { useState } from 'react'
+import { restaurantesData } from '../../data/restaurantes'
 import RestauranteCard from '../../components/RestauranteCard'
 import { Container } from '../../styles'
-import { SecaoRestaurantes, GridRestaurantes } from './styles'
+import {
+  FaixaTopo,
+  TituloUnicaLinha,
+  BarraCategorias,
+  BotaoCategoria,
+  SecaoRestaurantes,
+  GridRestaurantes,
+  TagTipoVerdeChapado
+} from './styles'
 
 const Home = () => {
-  const [restaurantes, setRestaurantes] = useState<Restaurante[]>([])
-  const [estaCarregando, setEstaCarregando] = useState(true)
+  const categorias = [
+    'Todas',
+    ...Array.from(new Set(restaurantesData.map((item) => item.tipo)))
+  ]
 
-  useEffect(() => {
-    fetch('https://api-ebac.vercel.app/api/efood/restaurantes')
-      .then((res) => res.json())
-      .then((dados: Restaurante[]) => {
-        setRestaurantes(dados)
-        setEstaCarregando(false)
-      })
-      .catch(() => {
-        setEstaCarregando(false)
-      })
-  }, [])
+  const [categoriaSelecionada, setCategoriaSelecionada] = useState<string>('Todas')
 
-  const restauranteBanner =
-    restaurantes.find((item) => item.destacado) || restaurantes[0]
+  const restaurantesFiltrados =
+    categoriaSelecionada === 'Todas'
+      ? restaurantesData
+      : restaurantesData.filter((item) => item.tipo === categoriaSelecionada)
 
   return (
     <>
-      {restauranteBanner && (
-        <Banner
-          categoria={restauranteBanner.tipo}
-          titulo={restauranteBanner.titulo}
-          capa={restauranteBanner.capa}
-        />
-      )}
+      <FaixaTopo>
+        <Container>
+          <TituloUnicaLinha>
+            Viva experiências gastronômicas no conforto da sua casa
+          </TituloUnicaLinha>
+
+          <BarraCategorias>
+            {categorias.map((categoria) => (
+              <BotaoCategoria
+                key={categoria}
+                type="button"
+                $ativo={categoriaSelecionada === categoria}
+                onClick={() => setCategoriaSelecionada(categoria)}
+              >
+                {categoria}
+              </BotaoCategoria>
+            ))}
+          </BarraCategorias>
+
+          {categoriaSelecionada !== 'Todas' && (
+            <div style={{ marginTop: '14px' }}>
+              <TagTipoVerdeChapado>{categoriaSelecionada}</TagTipoVerdeChapado>
+            </div>
+          )}
+        </Container>
+      </FaixaTopo>
+
       <SecaoRestaurantes>
         <Container>
           <h2>Restaurantes em destaque</h2>
-          {estaCarregando ? (
-            <p>Carregando restaurantes...</p>
-          ) : (
-            <GridRestaurantes>
-              {restaurantes.map((restaurante) => (
-                <RestauranteCard
-                  key={restaurante.id}
-                  restaurante={restaurante}
-                />
-              ))}
-            </GridRestaurantes>
-          )}
+          <GridRestaurantes>
+            {restaurantesFiltrados.map((restaurante) => (
+              <RestauranteCard
+                key={restaurante.id}
+                restaurante={restaurante}
+              />
+            ))}
+          </GridRestaurantes>
         </Container>
       </SecaoRestaurantes>
     </>

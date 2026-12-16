@@ -5,7 +5,7 @@ export const ModalOverlay = styled.div`
   position: fixed;
   inset: 0;
   z-index: 999;
-  background-color: rgba(25, 24, 26, 0.78);
+  background-color: rgba(25, 24, 26, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -15,7 +15,7 @@ export const ModalOverlay = styled.div`
 export const ModalContainer = styled.div`
   position: relative;
   width: 100%;
-  max-width: 820px;
+  max-width: 860px;
   background-color: ${variaveis.porcelain};
   color: ${variaveis.carbonBlack};
   border: 2px solid ${variaveis.carbonBlack};
@@ -25,13 +25,13 @@ export const ModalContainer = styled.div`
   display: grid;
   grid-template-columns: 280px 1fr;
   gap: 24px;
-  align-items: stretch;
+  align-items: start;
+  max-height: 90vh;
+  overflow-y: auto;
 
-  @media (max-width: 720px) {
+  @media (max-width: 760px) {
     grid-template-columns: 1fr;
     padding: 20px;
-    max-height: 90vh;
-    overflow-y: auto;
   }
 `
 
@@ -62,9 +62,7 @@ export const BotaoFechar = styled.button`
 
 export const ModalImagem = styled.img`
   width: 100%;
-  height: 100%;
-  min-height: 240px;
-  max-height: 300px;
+  height: 280px;
   object-fit: cover;
   border-radius: 12px;
   border: 2px solid ${variaveis.carbonBlack};
@@ -74,11 +72,10 @@ export const ModalImagem = styled.img`
 export const ModalInfo = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  padding-right: 24px;
+  gap: 12px;
+  padding-right: 28px;
 
-  @media (max-width: 720px) {
+  @media (max-width: 760px) {
     padding-right: 0;
   }
 `
@@ -89,10 +86,50 @@ export const ModalTitulo = styled.h3`
   color: ${variaveis.carbonBlack};
 `
 
+export const ModalContexto = styled.p`
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.5;
+  color: ${variaveis.textoSecundario};
+  background-color: ${variaveis.babyBlueIce};
+  border-left: 4px solid ${variaveis.blue};
+  padding: 8px 12px;
+  border-radius: 6px;
+`
+
 export const ModalDescricao = styled.p`
   font-size: 14px;
-  line-height: 1.6;
-  color: ${variaveis.textoSecundario};
+  line-height: 1.55;
+  color: ${variaveis.carbonBlack};
+`
+
+export const BlocoDetalhes = styled.div`
+  background-color: rgba(25, 24, 26, 0.04);
+  border: 1.5px solid rgba(25, 24, 24, 0.16);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+
+  strong {
+    display: block;
+    margin-bottom: 4px;
+    color: ${variaveis.carbonBlack};
+  }
+`
+
+export const AlertaAlergicos = styled.div`
+  background-color: #fff3cd;
+  border: 1.5px solid ${variaveis.carbonBlack};
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: ${variaveis.carbonBlack};
+
+  strong {
+    color: ${variaveis.hotFuchsia};
+  }
 `
 
 export const ModalPorcao = styled.span`
@@ -100,7 +137,7 @@ export const ModalPorcao = styled.span`
   align-self: flex-start;
   padding: 5px 12px;
   border-radius: 999px;
-  background-color: ${variaveis.babyBlueIce};
+  background-color: ${variaveis.bananaCream};
   color: ${variaveis.carbonBlack};
   border: 1.5px solid ${variaveis.carbonBlack};
   font-size: 12px;

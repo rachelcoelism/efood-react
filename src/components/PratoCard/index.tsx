@@ -21,7 +21,11 @@ const PratoCard = ({ prato, onComprar }: Props) => {
   })
 
   return (
-    <PratoBox>
+    <PratoBox
+      onClick={() => onComprar(prato)}
+      style={{ cursor: 'pointer' }}
+      title={`Ver detalhes e ingredientes de ${prato.nome}`}
+    >
       <div>
         <PratoImagem src={prato.foto} alt={prato.nome} />
       </div>
@@ -35,12 +39,12 @@ const PratoCard = ({ prato, onComprar }: Props) => {
 
       <Button
         type="button"
-        title={`Comprar o produto ${prato.nome}`}
+        title={`+ Ver ingredientes e comprar ${prato.nome}`}
         onClick={() => onComprar(prato)}
         variant="secondary"
         fullWidth
       >
-        Comprar o produto
+        + Comprar o produto
       </Button>
     </PratoBox>
   )
