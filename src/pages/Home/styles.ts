@@ -1,22 +1,35 @@
 import styled from 'styled-components'
 import variaveis from '../../styles/variaveis'
 
-export const FaixaTopo = styled.section`
+export const FaixaHero = styled.section`
   background-color: ${variaveis.bananaCream};
-  padding: 40px 0;
+  padding: 36px 20px;
   border-bottom: 2px solid ${variaveis.carbonBlack};
+  text-align: center;
 `
 
-export const TituloUnicaLinha = styled.h1`
-  font-size: clamp(18px, 2.2vw, 32px);
-  font-weight: 800;
-  color: ${variaveis.carbonBlack};
-  white-space: nowrap;
+export const ContainerCentralizado = styled.div`
+  max-width: 1120px;
+  margin: 0 auto;
   text-align: center;
+`
 
-  @media (max-width: 768px) {
-    white-space: normal;
-    font-size: 20px;
+export const BannerItensClicavel = styled.button`
+  margin-top: 16px;
+  background-color: ${variaveis.babyBlueIce};
+  color: ${variaveis.carbonBlack};
+  border: 2px solid ${variaveis.carbonBlack};
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  &:hover {
+    background-color: ${variaveis.springGreen};
   }
 `
 
@@ -25,7 +38,7 @@ export const BarraCategorias = styled.div`
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-top: 24px;
+  margin-top: 20px;
 `
 
 export const BotaoCategoria = styled.button<{ $ativo: boolean }>`
@@ -49,17 +62,20 @@ export const TagTipoVerdeChapado = styled.span`
   padding: 4px 12px;
   border-radius: 999px;
   border: 2px solid ${variaveis.carbonBlack};
+  margin-top: 12px;
 `
 
 export const SecaoRestaurantes = styled.section`
   background-color: ${variaveis.porcelain};
-  padding: 48px 0 64px;
+  padding: 44px 20px 64px;
+  text-align: center;
 
   h2 {
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 800;
     color: ${variaveis.carbonBlack};
-    margin-bottom: 24px;
+    margin-bottom: 28px;
+    text-align: center;
   }
 `
 
@@ -67,6 +83,7 @@ export const GridRestaurantes = styled.div`
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 28px;
+  text-align: left;
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;

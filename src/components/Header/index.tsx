@@ -1,49 +1,38 @@
+import React from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { RootReducer } from '../../store'
+import { abrirCarrinho } from '../../store/reducers/carrinho'
 import {
-  HeroHeader,
-  HeroConteudo,
-  LogoBadge,
-  HeroTitulo,
-  PerfilHeader,
-  PerfilConteudo,
-  LinkVoltar,
-  CarrinhoTexto
+  BarraHeader,
+  ConteudoHeader,
+  MarcaEfood,
+  SloganUnicaLinha,
+  BotaoCarrinhoDestaque
 } from './styles'
 
-type Props = {
-  variant?: 'home' | 'perfil'
-  itensNoCarrinho?: number
-}
+const Header = () => {
+  const dispatch = useDispatch()
+  const itens = useSelector((state: RootReducer) => state.carrinho.itens)
 
-const Header = ({ variant = 'home', itensNoCarrinho = 0 }: Props) => {
-  if (variant === 'perfil') {
-    return (
-      <PerfilHeader>
-        <PerfilConteudo>
-          <LinkVoltar to="/">Restaurantes</LinkVoltar>
-          <LogoBadge to="/" aria-label="efood - Página inicial">
-            efood
-            <span />
-          </LogoBadge>
-          <CarrinhoTexto>
-            {itensNoCarrinho} produto(s) no carrinho
-          </CarrinhoTexto>
-        </PerfilConteudo>
-      </PerfilHeader>
-    )
-  }
+  const quantidadeTotal = itens.reduce((acc, item) => acc + item.quantidade, 0)
 
   return (
-    <HeroHeader>
-      <HeroConteudo>
-        <LogoBadge to="/" aria-label="efood - Página inicial">
-          efood
-          <span />
-        </LogoBadge>
-        <HeroTitulo>
+    <BarraHeader>
+      <ConteudoHeader>
+        <MarcaEfood href="#/">efood</MarcaEfood>
+
+        <SloganUnicaLinha>
           Viva experiências gastronômicas no conforto da sua casa
-        </HeroTitulo>
-      </HeroConteudo>
-    </HeroHeader>
+        </SloganUnicaLinha>
+
+        <BotaoCarrinhoDestaque
+          type="button"
+          onClick={() => dispatch(abrirCarrinho())}
+        >
+          Itens selecionados: {quantidadeTotal} — Carrinho
+        </BotaoCarrinhoDestaque>
+      </ConteudoHeader>
+    </BarraHeader>
   )
 }
 
