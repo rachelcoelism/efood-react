@@ -50,6 +50,8 @@ export interface Prato {
   id: number
   nome: string
   descricao: string
+  contexto?: string
+  ingredientes?: string
   imagem: string
   foto: string
   preco: number

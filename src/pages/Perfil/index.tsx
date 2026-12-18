@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import styled from 'styled-components'
 import variaveis from '../../styles/variaveis'
-import restaurantes, { Prato } from '../../data/restaurantes'
+import restaurantes, { Prato, Restaurante } from '../../data/restaurantes'
+import { buscarRestaurantes } from '../../services/api'
+import Modal from '../../components/Modal'
 import Footer from '../../components/Footer'
 
 const svgGarfoFacaSuave = encodeURIComponent(`
@@ -140,6 +142,7 @@ const CardPrato = styled.li`
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
+  min-height: 338px;
 
   img {
     width: 304px;
@@ -158,12 +161,17 @@ const CardPrato = styled.li`
 
   p {
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 `
 
-const BotaoAdicionar = styled.button`
+const BotaoMaisDetalhes = styled.button`
   width: 100%;
+  flex-shrink: 0;
   border: none;
   background-color: ${variaveis.corFundoSecundario};
   color: ${variaveis.corPrincipal};
@@ -189,11 +197,48 @@ function IconeTalheresLogo() {
 
 function Perfil() {
   const { id } = useParams<{ id: string }>()
+  const [listaRestaurantes, setListaRestaurantes] =
+    useState<Restaurante[]>(restaurantes)
   const [quantidadeCarrinho, setQuantidadeCarrinho] = useState(0)
+  const [pratoSelecionado, setPratoSelecionado] = useState<Prato | null>(null)
+
+  useEffect(() => {
+    let ativo = true
+
+    buscarRestaurantes().then((dadosApi) => {
+      if (!ativo || !Array.isArray(dadosApi) || dadosApi.length === 0) return
+
+      // Mantém os restaurantes, fotos e cardápios locais como base;
+      // só complementa preço/porção se a API retornar correspondência por id.
+      const mesclados = restaurantes.map((local) => {
+        const remoto = dadosApi.find((item) => String(item.id) === String(local.id))
+        if (!remoto) return local
+
+        return {
+          ...local,
+          avaliacao: remoto.avaliacao || local.avaliacao,
+          cardapio: local.cardapio.map((pratoLocal, idx) => {
+            const pratoRemoto = remoto.cardapio?.[idx]
+            return {
+              ...pratoLocal,
+              preco: pratoRemoto?.preco || pratoLocal.preco,
+              porcao: pratoRemoto?.porcao || pratoLocal.porcao
+            }
+          })
+        }
+      })
+
+      setListaRestaurantes(mesclados)
+    })
+
+    return () => {
+      ativo = false
+    }
+  }, [])
 
   const restaurante =
-    restaurantes.find((item) => String(item.id) === String(id)) ??
-    restaurantes[0]
+    listaRestaurantes.find((item) => String(item.id) === String(id)) ??
+    listaRestaurantes[0]
 
   const adicionarPrato = (_prato: Prato) => {
     setQuantidadeCarrinho((prev) => prev + 1)
@@ -231,17 +276,23 @@ function Perfil() {
                   <h2>{prato.nome}</h2>
                   <p>{prato.descricao}</p>
                 </div>
-                <BotaoAdicionar
+                <BotaoMaisDetalhes
                   type="button"
-                  onClick={() => adicionarPrato(prato)}
+                  onClick={() => setPratoSelecionado(prato)}
                 >
-                  Adicionar ao carrinho
-                </BotaoAdicionar>
+                  Mais detalhes
+                </BotaoMaisDetalhes>
               </CardPrato>
             ))}
           </GradePratos>
         </SecaoPratos>
       </main>
+
+      <Modal
+        prato={pratoSelecionado}
+        onClose={() => setPratoSelecionado(null)}
+        onAdicionar={adicionarPrato}
+      />
 
       <Footer />
     </PaginaPerfil>
